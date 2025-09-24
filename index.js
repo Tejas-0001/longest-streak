@@ -19,6 +19,12 @@ export function longestStreak(value, substring) {
     throw new TypeError('Expected substring')
   }
 
+  // Fix: An empty substring causes an infinite loop because `indexOf('')` always finds a match and `substring.length` is 0, so the search position never advances.
+  //The longest streak of "nothing" is 0.
+  if (substring.length === 0) {
+    return 0;
+  }
+
   while (index !== -1) {
     if (index === expected) {
       if (++count > max) {

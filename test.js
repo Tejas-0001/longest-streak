@@ -34,4 +34,12 @@ test('longestStreak(value, substring)', function () {
     1,
     'should match complex emoji (2)'
   )
+
+  // Test case for empty substring causing an infinite loop
+  assert.equal(
+    longestStreak('abcde', ''),
+    0,
+    'should return `0` for empty string substrings to prevent infinite loops as thehe longest streak of "nothing" is 0.'
+  )
+
 })
